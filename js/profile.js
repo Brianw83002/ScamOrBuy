@@ -187,14 +187,10 @@ function renderBanner() {
     heading.className = "banner-heading";
     heading.textContent = "Sign in to see your profile";
 
-    const note = document.createElement("p");
-    note.className = "banner-note";
-    note.textContent = "Your votes are saved on this device either way.";
-
     const signinDiv = document.createElement("div");
     signinDiv.className = "banner-signin";
 
-    banner.append(icon, heading, note, signinDiv);
+    banner.append(icon, heading, signinDiv);
 
     if (window.google && google.accounts && google.accounts.id) {
       google.accounts.id.initialize({
