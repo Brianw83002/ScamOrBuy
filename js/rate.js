@@ -54,8 +54,10 @@ function updateCount() {
 function fillCard(card, listing) {
   card.hidden = !listing;
   if (!listing) return;
+  const photo = buildCardPhoto(listing);
+  card.querySelector(".deck-photo").replaceChildren(...(photo ? [photo] : []));
   card.querySelector(".deck-icon").replaceChildren(buildIconTile(listing.category));
-  card.querySelector(".deck-category").textContent = listing.category;
+  card.querySelector(".deck-category").textContent = categoryLine(listing);
   card.querySelector(".deck-name").textContent = listing.name;
   card.querySelector(".deck-blurb").textContent = listing.blurb;
 }
@@ -231,4 +233,4 @@ $("reset-btn").addEventListener("click", () => {
 current = pickOther(null);
 upcoming = current ? pickOther(current) : null;
 setRoles();
-render();
+render();

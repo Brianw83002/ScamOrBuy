@@ -25,25 +25,73 @@ function listingHref(listing) {
   return "listing.html?id=" + encodeURIComponent(listing.id);
 }
 
+// "$5.75", or "" when the listing has no price.
+function formatPrice(listing) {
+  return typeof listing.price === "number" ? "$" + listing.price.toFixed(2) : "";
+}
+
+// Category plus price when there is one, e.g. "Burger · $5.75". Used under listing names everywhere.
+function categoryLine(listing) {
+  const price = formatPrice(listing);
+  return price ? listing.category + " · " + price : listing.category;
+}
+
 // Phosphor icon class for each category. Unknown categories get a generic tag.
 const CATEGORY_ICONS = {
+  "Burger": "ph-hamburger",
+  "Sandwich": "ph-fish",
+  "Side": "ph-bowl-food",
+  "Chicken": "ph-bowl-food",
+  "Dessert": "ph-ice-cream",
+  "Breakfast": "ph-egg",
+  "Mexican": "ph-pepper",
+  "Drink": "ph-pint-glass",
+  "Hot dog": "ph-fork-knife",       // the icon font has no hot dog icon
   "Product": "ph-package",
-  "Online product": "ph-shopping-cart",
-  "Company": "ph-buildings",
-  "Restaurant": "ph-fork-knife",
-  "Service": "ph-handshake",
-  "Business": "ph-storefront",
-  "Gym": "ph-barbell"
+  "Restaurant": "ph-fork-knife"
 };
 
-function buildIconTile(category) {
+// Square tile next to a listing: its photo when it has one, otherwise the category icon.
+// Decorative either way (the name is always shown beside it), so it's hidden from screen readers.
+function buildIconTile(category, image) {
   const tile = document.createElement("span");
   tile.className = "icon-tile";
   tile.setAttribute("aria-hidden", "true");
+
   const icon = document.createElement("i");
   icon.className = "ph-bold " + (CATEGORY_ICONS[category] || "ph-tag");
-  tile.append(icon);
+
+  if (image) {
+    const img = document.createElement("img");
+    img.alt = "";
+    img.loading = "lazy";
+    img.src = image;
+    // Broken or missing photo: fall back to the icon.
+    img.addEventListener("error", () => {
+      tile.classList.remove("has-photo");
+      img.replaceWith(icon);
+    }, { once: true });
+    tile.classList.add("has-photo");
+    tile.append(img);
+  } else {
+    tile.append(icon);
+  }
   return tile;
+}
+
+// Large photo shown across the top of a card. Returns null when the listing has no image,
+// and removes itself if the photo fails to load, so the card still looks right without it.
+function buildCardPhoto(listing) {
+  if (!listing.image) return null;
+  const frame = document.createElement("div");
+  frame.className = "card-photo";
+  const img = document.createElement("img");
+  img.alt = "";                   // decorative: the listing name is right below it
+  img.loading = "lazy";
+  img.src = listing.image;
+  img.addEventListener("error", () => frame.remove(), { once: true });
+  frame.append(img);
+  return frame;
 }
 
 function buildVerdictBar(s) {
@@ -92,9 +140,10 @@ function buildListingCard(listing, myVote) {
   h3.append(link);
   const meta = document.createElement("p");
   meta.className = "listing-meta";
-  meta.textContent = listing.category + " · " + s.total.toLocaleString() + " votes";
+  meta.textContent = categoryLine(listing) + " · " + s.total.toLocaleString() + " votes";
   heading.append(h3, meta);
 
+  // The big photo goes on top, so the small tile beside the name just shows the category icon.
   top.append(buildIconTile(listing.category), heading);
 
   const blurb = document.createElement("p");
@@ -117,6 +166,8 @@ function buildListingCard(listing, myVote) {
     foot.append(rate);
   }
 
+  const photo = buildCardPhoto(listing);
+  if (photo) card.append(photo);
   card.append(top, blurb, buildVerdictBar(s), buildVerdictChip(s), foot);
   return card;
 }

@@ -34,9 +34,11 @@ function showFeatured() {
   done.hidden = !!featured;
   if (!featured) return;
 
+  const photo = buildCardPhoto(featured);
+  $("hero-photo").replaceChildren(...(photo ? [photo] : []));
   $("hero-icon").replaceChildren(buildIconTile(featured.category));
   $("hero-name").textContent = featured.name;
-  $("hero-meta").textContent = featured.category;
+  $("hero-meta").textContent = categoryLine(featured);
   $("hero-blurb").textContent = featured.blurb;
   $("hero-stamps").hidden = false;
   $("hero-result").hidden = true;
@@ -96,7 +98,7 @@ $("recent-list").replaceChildren(
     link.textContent = listing.name;
     const meta = document.createElement("p");
     meta.className = "listing-meta";
-    meta.textContent = listing.category;
+    meta.textContent = categoryLine(listing);
     info.append(link, meta);
 
     const action = document.createElement("a");
@@ -105,7 +107,7 @@ $("recent-list").replaceChildren(
     action.textContent = ratings[listing.id] ? "View" : "Rate it";
     action.setAttribute("aria-label", (ratings[listing.id] ? "View " : "Rate ") + listing.name);
 
-    li.append(buildIconTile(listing.category), info, buildVerdictChip(getStats(listing)), action);
+    li.append(buildIconTile(listing.category, listing.image), info, buildVerdictChip(getStats(listing)), action);
     return li;
   })
 );

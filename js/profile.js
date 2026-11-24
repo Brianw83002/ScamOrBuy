@@ -72,7 +72,7 @@ function buildRow(listing) {
   const meta = document.createElement("p");
   meta.className = "listing-meta";
   meta.textContent =
-    listing.category + " \u00b7 Community: " + stats.worthPct + "% Worth it, " + stats.scamPct + "% Scam";
+    categoryLine(listing) + " \u00b7 Community: " + stats.worthPct + "% Worth it, " + stats.scamPct + "% Scam";
 
   const bar = buildVerdictBar(stats);
 
@@ -111,7 +111,7 @@ function buildRow(listing) {
 
   actions.append(change, remove);
   side.append(badge, actions);
-  li.append(buildIconTile(listing.category), info, side);
+  li.append(buildIconTile(listing.category, listing.image), info, side);
   return li;
 }
 

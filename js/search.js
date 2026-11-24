@@ -57,6 +57,9 @@ function render() {
     if (sort === "worth") return sb.worthPct - sa.worthPct;
     if (sort === "scam") return sb.scamPct - sa.scamPct;
     if (sort === "name") return a.name.localeCompare(b.name);
+    // Listings without a price go last for both price sorts.
+    if (sort === "price-low") return (a.price ?? Infinity) - (b.price ?? Infinity);
+    if (sort === "price-high") return (b.price ?? -Infinity) - (a.price ?? -Infinity);
     return sb.total - sa.total;
   });
 

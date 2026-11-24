@@ -59,10 +59,35 @@ if (!listing) {
   $("not-found").hidden = false;
 } else {
   document.title = listing.name + " | Scam or Worth It?";
+  // The big photo below covers the picture, so the header tile just shows the category icon.
   $("listing-icon").replaceChildren(buildIconTile(listing.category));
   $("listing-icon").firstChild.classList.add("icon-tile-lg");
+
+  if (listing.image) {
+    const img = $("listing-photo-img");
+    img.src = listing.image;
+    img.alt = listing.name;
+    img.addEventListener("error", () => { $("listing-photo").hidden = true; }, { once: true });
+
+    // Photo credit (some licenses require naming the photographer and license).
+    const credit = $("listing-photo-credit");
+    if (listing.credit) {
+      credit.append("Photo: " + listing.credit.author + " · ");
+      if (listing.credit.url) {
+        const link = document.createElement("a");
+        link.href = listing.credit.url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = listing.credit.license;
+        credit.append(link);
+      } else {
+        credit.append(listing.credit.license);
+      }
+    }
+    $("listing-photo").hidden = false;
+  }
   $("listing-name").textContent = listing.name;
-  $("listing-meta").textContent = listing.category;
+  $("listing-meta").textContent = categoryLine(listing);
   $("listing-blurb").textContent = listing.blurb;
   $("listing-view").hidden = false;
   render(true);

@@ -384,6 +384,45 @@ select:focus-visible {
   font-size: 2rem;
 }
 
+/* Tile showing a listing's photo instead of an icon. */
+.icon-tile.has-photo {
+  width: 3.5rem;
+  height: 3.5rem;
+  overflow: hidden;
+  background: #fff;
+}
+
+.icon-tile.icon-tile-lg.has-photo {
+  width: 5rem;
+  height: 5rem;
+}
+
+/* Large photo across the top of a card (listing cards, rate deck, home "Try one now").
+   object-position keeps the food centered when the photo is cropped to fit. */
+.card-photo {
+  aspect-ratio: 16 / 10;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.card-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.icon-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 
 /* ---------- Listing cards ---------- */
 
