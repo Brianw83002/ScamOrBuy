@@ -55,10 +55,10 @@ function render(animateBar) {
 }
 
 if (!listing) {
-  document.title = "Listing not found | Scam or Worth It?";
+  document.title = "Listing not found | Worth It or Scam?";
   $("not-found").hidden = false;
 } else {
-  document.title = listing.name + " | Scam or Worth It?";
+  document.title = listing.name + " | Worth It or Scam?";
   // The big photo below covers the picture, so the header tile just shows the category icon.
   $("listing-icon").replaceChildren(buildIconTile(listing.category));
   $("listing-icon").firstChild.classList.add("icon-tile-lg");

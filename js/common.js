@@ -47,6 +47,7 @@ const CATEGORY_ICONS = {
   "Mexican": "ph-pepper",
   "Drink": "ph-pint-glass",
   "Hot dog": "ph-fork-knife",       // the icon font has no hot dog icon
+  "Appetizer": "ph-fork-knife",
   "Product": "ph-package",
   "Restaurant": "ph-fork-knife"
 };

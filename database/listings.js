@@ -223,6 +223,14 @@ const LISTINGS = [
     blurb: "Four chicken fingers, crinkle-cut fries, coleslaw, Texas toast, Cane's Sauce and a drink.",
     worth: 1695, scam: 288,
     image: "images/food/canes-box-combo.jpg"
+  },
+
+  // ---------- Chili's ----------
+  {
+    id: 43, name: "Chili's Triple Dipper", category: "Appetizer", price: 18.79,
+    blurb: "Pick three appetizers, like Big Mouth Bites sliders, Honey-Chipotle Crispers and fried mozzarella, served with dipping sauces.",
+    worth: 1236, scam: 402,
+    image: "images/food/chilis-triple-dipper.jpg"
   }
 ];
 
