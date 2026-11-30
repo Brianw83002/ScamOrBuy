@@ -6,8 +6,8 @@
 //   3. Sign-in box   -> "Sign in with Google" button -> Google signs you in ->
 //                       your photo, name, email and a Sign out button
 //
-// Uses LISTINGS (listings.js); addUser, getCurrentUser, clearCurrentUser and
-// decodeGoogleCredential (users.js); and helpers like getStats (common.js).
+// Uses LISTINGS (listings.js) and helpers like getStats and
+// decodeGoogleCredential (common.js).
 
 
 // ============================================================
@@ -19,6 +19,10 @@ const filterButtons = document.querySelectorAll("[data-filter]");
 
 let ratings = loadRatings();
 let filter = "all";    // which votes to list: "all", "worth" or "scam"
+
+// Who is signed in with Google, or null. Only kept in memory, so reloading the page
+// signs you out. Looks like { sub, name, email, picture }.
+let currentUser = null;
 
 // Google sign-in client ID, from Google Cloud. It only works on the web addresses
 // registered there (the GitHub Pages site and localhost).
@@ -245,9 +249,8 @@ function renderBanner() {
   const banner = byId("profile-banner");
   banner.replaceChildren();
 
-  const user = getCurrentUser();
-  if (user) {
-    showSignedIn(banner, user);
+  if (currentUser) {
+    showSignedIn(banner, currentUser);
   } else {
     showSignedOut(banner);
   }
@@ -286,12 +289,12 @@ function showSignedOut(banner) {
 // `response.credential` is a token (JWT) with the user's details inside.
 function handleCredentialResponse(response) {
   const payload = decodeGoogleCredential(response.credential);
-  addUser({
+  currentUser = {
     sub: payload.sub,          // Google's unique id for the account
     name: payload.name,
     email: payload.email,
     picture: payload.picture
-  });
+  };
   renderBanner();
 }
 
@@ -319,7 +322,7 @@ function showSignedIn(banner, user) {
   signOutButton.className = "btn btn-small banner-signout";
   signOutButton.textContent = "Sign out";
   signOutButton.addEventListener("click", function () {
-    clearCurrentUser();
+    currentUser = null;
     renderBanner();
   });
 

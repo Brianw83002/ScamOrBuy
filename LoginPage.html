@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="fonts/phosphor/style.css">
 
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="database/users.js"></script>
+  <script src="js/common.js"></script>
 </head>
 
 <body>
@@ -77,13 +77,6 @@
 
       const payload = decodeGoogleCredential(response.credential);
       console.log("Decoded user:", payload);
-
-      addUser({
-        sub: payload.sub,
-        name: payload.name,
-        email: payload.email,
-        picture: payload.picture
-      });
 
       const status = document.getElementById("login-status");
       status.textContent = "Signed in as " + payload.name;
