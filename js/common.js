@@ -7,7 +7,6 @@
 //                          photo, icon tile, verdict bar, verdict chip
 //   4. Text helpers     -> link, price and "Burger · $5.75" line
 //   5. Small helpers    -> byId, voteLabel, otherVote, randomItem, showInside
-//   6. Google sign-in   -> decodeGoogleCredential (reads the user's info from Google's token)
 //
 // Load order on each page:
 //   1. database/listings.js  (the LISTINGS array and STORAGE_KEY)
@@ -345,44 +344,4 @@ function showInside(container, element) {
   if (element) {
     container.append(element);
   }
-}
-
-
-// ============================================================
-// 6. Google sign-in token
-// ============================================================
-
-// Reads the user's info out of the token Google sends back after sign-in.
-// Used by the Profile page and the Sign in page.
-//
-// The token is a JWT: three Base64 parts separated by dots
-//   header.payload.signature
-// The middle part (payload) is JSON with the user's name, email, picture and id.
-//
-// Note: this only READS the token. It doesn't check Google's signature, which is
-// fine for showing a name on the page, but a real app would verify the token on a
-// server before trusting it.
-function decodeGoogleCredential(credential) {
-  // 1. Take the middle part of "header.payload.signature".
-  const payload = credential.split(".")[1];
-
-  // 2. JWTs use "URL-safe" Base64 (- and _ instead of + and /). Convert it to
-  //    normal Base64 so the browser's atob() function can decode it.
-  const base64 = payload.replace(/-/g, "+").replace(/_/g, "/");
-
-  // 3. Decode the Base64 into bytes.
-  const bytes = atob(base64);
-
-  // 4. Turn those bytes back into text. Going through percent-encoding
-  //    ("%e2%82%ac") and decodeURIComponent makes accented letters and other
-  //    non-English characters in names come out correctly.
-  let percentEncoded = "";
-  for (let i = 0; i < bytes.length; i++) {
-    const hex = bytes.charCodeAt(i).toString(16).padStart(2, "0");
-    percentEncoded = percentEncoded + "%" + hex;
-  }
-  const json = decodeURIComponent(percentEncoded);
-
-  // 5. Parse the JSON text into an object, e.g. { name: "...", email: "...", ... }
-  return JSON.parse(json);
 }

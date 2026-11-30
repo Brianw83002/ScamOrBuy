@@ -6,8 +6,8 @@
 //   3. Sign-in box   -> "Sign in with Google" button -> Google signs you in ->
 //                       your photo, name, email and a Sign out button
 //
-// Uses LISTINGS (listings.js) and helpers like getStats and
-// decodeGoogleCredential (common.js).
+// Uses LISTINGS (listings.js), helpers like getStats (common.js), and
+// showGoogleButton for Google sign-in (login.js).
 
 
 // ============================================================
@@ -23,10 +23,6 @@ let filter = "all";    // which votes to list: "all", "worth" or "scam"
 // Who is signed in with Google, or null. Only kept in memory, so reloading the page
 // signs you out. Looks like { sub, name, email, picture }.
 let currentUser = null;
-
-// Google sign-in client ID, from Google Cloud. It only works on the web addresses
-// registered there (the GitHub Pages site and localhost).
-const CLIENT_ID = "943172599710-h0sdcf947048ntnjkm2mucfn8bc6027t.apps.googleusercontent.com";
 
 
 // ============================================================
@@ -236,13 +232,13 @@ function crowdSide(listing) {
 // ============================================================
 // 3. Sign-in box (Google Sign-In)
 // ============================================================
-// Uses Google Identity Services, loaded in profile.html from
-// https://accounts.google.com/gsi/client.
+// The Google part (client ID, button, reading the token) is in js/profile/login.js.
+// This part just decides what the box shows.
 //
 // Order of events:
-//   renderBanner -> showSignedOut (draws the Google button)
-//   user signs in with Google -> Google calls handleCredentialResponse
-//   handleCredentialResponse -> saves the user -> renderBanner -> showSignedIn
+//   renderBanner -> showSignedOut -> showGoogleButton (login.js draws the button)
+//   user signs in with Google -> login.js reads their info -> signIn(user)
+//   signIn -> saves the user -> renderBanner -> showSignedIn
 
 // Draw the sign-in box: a Google button when signed out, the user's info when signed in.
 function renderBanner() {
@@ -271,30 +267,14 @@ function showSignedOut(banner) {
 
   banner.append(icon, heading, buttonSpot);
 
-  // Google's script loads in the background. If it isn't ready yet, skip the button
-  // for now; renderBanner runs again once the page has fully loaded (see Start).
-  const googleReady = window.google && google.accounts && google.accounts.id;
-  if (!googleReady) {
-    return;
-  }
-
-  google.accounts.id.initialize({
-    client_id: CLIENT_ID,
-    callback: handleCredentialResponse     // what to run after sign-in
-  });
-  google.accounts.id.renderButton(buttonSpot, { theme: "outline", size: "large" });
+  // Draw the Google button (login.js). If Google's script isn't ready yet, nothing
+  // is drawn for now; renderBanner runs again once the page has fully loaded (see Start).
+  showGoogleButton(buttonSpot, signIn);
 }
 
-// Google calls this after the user signs in.
-// `response.credential` is a token (JWT) with the user's details inside.
-function handleCredentialResponse(response) {
-  const payload = decodeGoogleCredential(response.credential);
-  currentUser = {
-    sub: payload.sub,          // Google's unique id for the account
-    name: payload.name,
-    email: payload.email,
-    picture: payload.picture
-  };
+// Runs after someone signs in with Google. `user` is { sub, name, email, picture }.
+function signIn(user) {
+  currentUser = user;
   renderBanner();
 }
 
