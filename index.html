@@ -39,7 +39,7 @@
         </h1>
 
         <p class="hero-sub fade-up delay-1">
-          Fast food keeps getting pricier. See if your go-to order is really worth the money, then cast your own vote.
+          Find out if others think their food was worth it or a scam, then cast your own vote.
         </p>
 
         <form class="search-form fade-up delay-2" action="search.html" method="get" role="search">
@@ -102,7 +102,7 @@
         <a href="search.html">See all listings</a>
       </div>
 
-      <!-- Empty in the HTML. js/home.js adds the six most-voted listings here. -->
+      <!-- Empty in the HTML. js/home/home.js adds the six most-voted listings here. -->
       <div class="card-grid" id="popular-grid"></div>
     </section>
 
@@ -114,7 +114,7 @@
         <a href="rate.html">Rate a random listing</a>
       </div>
 
-      <!-- Empty in the HTML. js/home.js adds the four newest listings here. -->
+      <!-- Empty in the HTML. js/home/home.js adds the four newest listings here. -->
       <ul class="recent-list" id="recent-list"></ul>
     </section>
 
@@ -130,7 +130,7 @@
   <!-- Load order matters: the data first, then the shared helpers, then this page's script. -->
   <script src="database/listings.js"></script>
   <script src="js/common.js"></script>
-  <script src="js/home.js"></script>
+  <script src="js/home/home.js"></script>
 </body>
 
 </html>

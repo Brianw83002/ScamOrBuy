@@ -34,7 +34,7 @@
   z-index: 2;
 }
 
-/* Keep in sync with BACK_POSE in rate.js */
+/* Keep in sync with BACK_POSE in js/rate/deck-animation.js */
 .deck-back {
   z-index: 1;
   transform: translateY(14px) scale(0.95);
